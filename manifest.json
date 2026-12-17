@@ -1,0 +1,90 @@
+{
+  "titulo": "Conteo Regresivo",
+  "id": "conteo-regresivo-mega53",
+  "duracion_s": 267.5751700680272,
+  "sample_rate": 44100,
+  "pistas": [
+    {
+      "id": "original-referencia",
+      "nivel_db": -15.0,
+      "recomendada": true,
+      "referencia": true,
+      "motivo": "Mezcla original para comparación",
+      "pre_gain": 1.0,
+      "url": "archivos/original-referencia.mp3"
+    },
+    {
+      "id": "complemento",
+      "nivel_db": -27.7,
+      "recomendada": true,
+      "motivo": "Diferencia entre original y mezcla incluyendo campanas",
+      "complemento": true,
+      "pre_gain": 1.0,
+      "url": "archivos/complemento.mp3"
+    },
+    {
+      "id": "back-vocal",
+      "nivel_db": -26.8,
+      "recomendada": true,
+      "motivo": "nivel suficiente y sin duplicado cercano",
+      "pre_gain": 1.0,
+      "url": "archivos/back-vocal.mp3"
+    },
+    {
+      "id": "bass",
+      "nivel_db": -24.5,
+      "recomendada": true,
+      "motivo": "nivel suficiente y sin duplicado cercano",
+      "pre_gain": 1.0,
+      "url": "archivos/bass.mp3"
+    },
+    {
+      "id": "bells",
+      "nivel_db": -54.0,
+      "recomendada": true,
+      "motivo": "Candidata de campana incluida para escuchar; presencia no verificada",
+      "pre_gain": 1.0,
+      "url": "archivos/bells.mp3"
+    },
+    {
+      "id": "congas",
+      "nivel_db": -22.8,
+      "recomendada": true,
+      "motivo": "nivel suficiente y sin duplicado cercano",
+      "pre_gain": 1.0,
+      "url": "archivos/congas.mp3"
+    },
+    {
+      "id": "keys",
+      "nivel_db": -28.1,
+      "recomendada": true,
+      "motivo": "nivel suficiente y sin duplicado cercano",
+      "pre_gain": 1.0,
+      "url": "archivos/keys.mp3"
+    },
+    {
+      "id": "lead-vocal",
+      "nivel_db": -14.2,
+      "recomendada": true,
+      "motivo": "nivel suficiente y sin duplicado cercano",
+      "pre_gain": 2.0,
+      "url": "archivos/lead-vocal.mp3"
+    },
+    {
+      "id": "strings",
+      "nivel_db": -30.7,
+      "recomendada": true,
+      "motivo": "nivel suficiente y sin duplicado cercano",
+      "pre_gain": 1.0,
+      "url": "archivos/strings.mp3"
+    },
+    {
+      "id": "wind",
+      "nivel_db": -28.3,
+      "recomendada": true,
+      "motivo": "nivel suficiente y sin duplicado cercano",
+      "pre_gain": 1.0,
+      "url": "archivos/wind.mp3"
+    }
+  ]
+}
