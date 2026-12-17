@@ -22,6 +22,6 @@ Sube el contenido de esta carpeta, incluido `archivos/` y `manifest.json`, a un 
 
 Campanas y Complemento están activados al inicio. El complemento es la diferencia entre el original y la mezcla de las otras pistas, no un instrumento aislado. La suma aproxima la mezcla original: los MP3 se han comprimido individualmente y la reconstrucción no es idéntica. La compresión de alta calidad sigue siendo con pérdida.
 
-Cada MP3 contiene la canción completa. El reproductor descarga y decodifica las pistas en memoria, las conserva para evitar recargas y utiliza Web Audio API para sincronizarlas. Los diez archivos ocupan unos 50 MiB en disco; una vez decodificados pueden ocupar cerca de 900 MiB, más el consumo del navegador. La memoria disponible y la gestión de pestañas pueden afectar a la reproducción en móviles.
+Cada MP3 contiene la canción completa. El navegador reproduce las pistas progresivamente con elementos de audio y Web Audio API para los controles de mezcla y medidores. No hace falta descargar ni preparar los archivos completos antes de empezar. El original se carga al seleccionarlo. La sincronización se supervisa durante la reproducción, aunque puede variar según el navegador y la red.
 
 Está orientada a versiones recientes de Safari, Chrome, Edge y Firefox, pero no se ha probado en todos los dispositivos y navegadores. En iOS, el comportamiento al bloquear la pantalla o cambiar de aplicación depende del navegador y del sistema.
