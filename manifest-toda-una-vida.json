@@ -1,0 +1,79 @@
+{
+  "titulo": "Toda Una Vida",
+  "id": "toda-una-vida-mega53",
+  "duracion_s": 256.0,
+  "pistas": [
+    {
+      "id": "lead-vocal",
+      "url": "archivos/toda-una-vida/lead-vocal.mp3?v=q2-20261218",
+      "pre_gain": 1.940783286809921,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    },
+    {
+      "id": "percussion",
+      "url": "archivos/toda-una-vida/percussion.mp3?v=q2-20261218",
+      "pre_gain": 1.2374478691816329,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    },
+    {
+      "id": "bass",
+      "url": "archivos/toda-una-vida/bass.mp3?v=q2-20261218",
+      "pre_gain": 1.0,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    },
+    {
+      "id": "keys",
+      "url": "archivos/toda-una-vida/keys.mp3?v=q2-20261218",
+      "pre_gain": 1.0,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    },
+    {
+      "id": "strings",
+      "url": "archivos/toda-una-vida/strings.mp3?v=q2-20261218",
+      "pre_gain": 1.0,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    },
+    {
+      "id": "back-vocal",
+      "url": "archivos/toda-una-vida/back-vocal.mp3?v=q2-20261218",
+      "pre_gain": 1.0,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    },
+    {
+      "id": "wind",
+      "url": "archivos/toda-una-vida/wind.mp3?v=q2-20261218",
+      "pre_gain": 1.0,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    },
+    {
+      "id": "congas",
+      "url": "archivos/toda-una-vida/congas.mp3?v=q2-20261218",
+      "pre_gain": 1.041921202778816,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    },
+    {
+      "id": "complemento",
+      "url": "archivos/toda-una-vida/complemento.mp3?v=q2-20261218",
+      "pre_gain": 1.0,
+      "recomendada": true,
+      "referencia": false,
+      "initial_gain": 1
+    }
+  ]
+}

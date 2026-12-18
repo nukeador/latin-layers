@@ -5,22 +5,13 @@
   "sample_rate": 44100,
   "pistas": [
     {
-      "id": "original-referencia",
-      "nivel_db": -15.0,
-      "recomendada": true,
-      "referencia": true,
-      "motivo": "Mezcla original para comparación",
-      "pre_gain": 1.0,
-      "url": "archivos/original-referencia.mp3"
-    },
-    {
       "id": "complemento",
       "nivel_db": -27.7,
       "recomendada": true,
       "motivo": "Diferencia entre original y mezcla incluyendo campanas",
       "complemento": true,
       "pre_gain": 1.0,
-      "url": "archivos/complemento.mp3"
+      "url": "archivos/complemento.mp3?v=q2-20261218"
     },
     {
       "id": "back-vocal",
@@ -28,7 +19,7 @@
       "recomendada": true,
       "motivo": "nivel suficiente y sin duplicado cercano",
       "pre_gain": 1.0,
-      "url": "archivos/back-vocal.mp3"
+      "url": "archivos/back-vocal.mp3?v=q2-20261218"
     },
     {
       "id": "bass",
@@ -36,7 +27,7 @@
       "recomendada": true,
       "motivo": "nivel suficiente y sin duplicado cercano",
       "pre_gain": 1.0,
-      "url": "archivos/bass.mp3"
+      "url": "archivos/bass.mp3?v=q2-20261218"
     },
     {
       "id": "bells",
@@ -44,7 +35,7 @@
       "recomendada": true,
       "motivo": "Candidata de campana incluida para escuchar; presencia no verificada",
       "pre_gain": 1.0,
-      "url": "archivos/bells.mp3"
+      "url": "archivos/bells.mp3?v=q2-20261218"
     },
     {
       "id": "congas",
@@ -52,7 +43,7 @@
       "recomendada": true,
       "motivo": "nivel suficiente y sin duplicado cercano",
       "pre_gain": 1.0,
-      "url": "archivos/congas.mp3"
+      "url": "archivos/congas.mp3?v=q2-20261218"
     },
     {
       "id": "keys",
@@ -60,7 +51,7 @@
       "recomendada": true,
       "motivo": "nivel suficiente y sin duplicado cercano",
       "pre_gain": 1.0,
-      "url": "archivos/keys.mp3"
+      "url": "archivos/keys.mp3?v=q2-20261218"
     },
     {
       "id": "lead-vocal",
@@ -68,7 +59,7 @@
       "recomendada": true,
       "motivo": "nivel suficiente y sin duplicado cercano",
       "pre_gain": 2.0,
-      "url": "archivos/lead-vocal.mp3"
+      "url": "archivos/lead-vocal.mp3?v=q2-20261218"
     },
     {
       "id": "strings",
@@ -76,7 +67,7 @@
       "recomendada": true,
       "motivo": "nivel suficiente y sin duplicado cercano",
       "pre_gain": 1.0,
-      "url": "archivos/strings.mp3"
+      "url": "archivos/strings.mp3?v=q2-20261218"
     },
     {
       "id": "wind",
@@ -84,7 +75,7 @@
       "recomendada": true,
       "motivo": "nivel suficiente y sin duplicado cercano",
       "pre_gain": 1.0,
-      "url": "archivos/wind.mp3"
+      "url": "archivos/wind.mp3?v=q2-20261218"
     }
   ]
 }
