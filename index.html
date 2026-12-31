@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f9f0e9"><title>Mezclador de pistas</title><link rel="stylesheet" href="reproductor.css?v=4-zoom">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f9f0e9"><title>Mezclador de pistas</title><link rel="stylesheet" href="reproductor.css?v=5-scrub">
 </head>
 <body>
 <main class="app">
@@ -11,5 +11,5 @@
   <div class="view-switch" role="tablist" aria-label="Vista"><button id="tab-mix" role="tab" aria-selected="true" aria-controls="mix-panel">Mezcla</button><button id="tab-activity" role="tab" aria-selected="false" aria-controls="activity-panel" tabindex="-1">Actividad</button></div>
   <section id="mix-panel" role="tabpanel" aria-labelledby="tab-mix" class="mixer"><div class="mixer-head"><h2 id="pistas-titulo">Pistas <span id="contador"></span></h2><button id="todas-pistas" type="button" aria-pressed="false">Todas</button></div><div id="pistas"></div><p class="mixer-note">Toca el nombre de una pista para cambiarlo.</p></section>
   <section id="activity-panel" role="tabpanel" aria-labelledby="tab-activity" class="activity-panel" hidden><div class="activity-toolbar"><div class="activity-zoom" role="group" aria-label="Zoom de actividad"><button type="button" id="activity-zoom-out" aria-label="Alejar"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.1 15.1 5 5M7.5 10.5h6"/></svg></button><span id="activity-zoom-level" aria-live="polite">1 min</span><button type="button" id="activity-zoom-in" aria-label="Acercar"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.1 15.1 5 5M7.5 10.5h6m-3-3v6"/></svg></button></div><button id="activity-all" type="button" aria-pressed="false">Todas</button></div><p id="activity-status" role="status" hidden></p><div id="activity-tracks" class="activity-tracks"><div class="activity-axis"><span></span><div class="activity-ticks"><span id="activity-start">0:00</span><span id="activity-middle"></span><span id="activity-end"></span></div></div><div id="activity-rows"></div><div class="activity-cursor-area" aria-hidden="true"><div class="activity-cursor"></div></div></div></section>
-</main><script src="reproductor.js?v=13-zoom"></script>
+</main><script src="reproductor.js?v=14-scrub"></script>
 </body></html>

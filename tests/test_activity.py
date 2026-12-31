@@ -106,6 +106,66 @@ def run():
             rect=wave.bounding_box();start=float(wave.get_attribute("viewBox").split()[0])
             wave.click(position={"x":rect["width"]*.25,"y":rect["height"]/2})
             assert abs(page.evaluate("offset")-(start+15))<1
+            # Mouse drag from one position to another previews without changing audio; commits once on release.
+            page.evaluate("window.seekCalls=0;window.originalJump=jumpTo;jumpTo=(v)=>{window.seekCalls++;originalJump(v)};true")
+            rect=wave.bounding_box();start=float(wave.get_attribute("viewBox").split()[0])
+            before=page.evaluate("offset")
+            x=rect["x"]+rect["width"]*.2;y=rect["y"]+rect["height"]/2
+            page.mouse.move(x,y);page.mouse.down();page.mouse.move(rect["x"]+rect["width"]*.8,y,steps=6)
+            page.wait_for_timeout(100)
+            assert page.evaluate("activityScrub.dragging && seekCalls===0 && offset==="+str(before))
+            assert abs(page.evaluate("+seek.value")-(start+48))<1
+            assert float(wave.get_attribute("viewBox").split()[0])==start
+            page.mouse.up();assert page.evaluate("seekCalls===1 && !playing && activityScrub===null")
+            assert abs(page.evaluate("offset")-(start+48))<1
+            # Touch horizontal drag via CDP with a real touch pointer.
+            session=page.context.new_cdp_session(page)
+            def touch(kind,x=0,y=0):
+                session.send("Input.dispatchTouchEvent",{"type":kind,"touchPoints":[] if kind in ["touchEnd","touchCancel"] else [{"x":x,"y":y,"id":1}]})
+            wave.scroll_into_view_if_needed();rect=wave.bounding_box();start=float(wave.get_attribute("viewBox").split()[0]);y=rect["y"]+rect["height"]/2
+            before=page.evaluate("offset")
+            touch("touchStart",rect["x"]+rect["width"]*.2,y)
+            touch("touchMove",rect["x"]+rect["width"]*.4,y)
+            touch("touchMove",rect["x"]+rect["width"]*.7,y)
+            page.wait_for_timeout(100)
+            assert page.evaluate("activityScrub.dragging && seekCalls===1 && offset==="+str(before))
+            assert abs(page.evaluate("+seek.value")-(start+42))<1
+            touch("touchEnd");page.wait_for_timeout(100)
+            assert page.evaluate("seekCalls===2 && !playing && activityScrub===null")
+            assert abs(page.evaluate("offset")-(start+42))<1
+            # Cancel pointer after drag: no seek or false preview.
+            rect=wave.bounding_box();y=rect["y"]+rect["height"]/2;before=page.evaluate("offset")
+            touch("touchStart",rect["x"]+20,y);touch("touchMove",rect["x"]+80,y);page.wait_for_timeout(100)
+            assert page.evaluate("activityScrub.dragging")
+            touch("touchCancel");page.wait_for_timeout(100)
+            assert page.evaluate("activityScrub===null && seekCalls===2")
+            assert abs(page.evaluate("+seek.value")-before)<.02
+            # Vertical swipe should scroll normally and never seek.
+            page.evaluate("window.scrollTo(0,0)");page.wait_for_timeout(100)
+            rect=wave.bounding_box();x=rect["x"]+30;y=rect["y"]+rect["height"]/2
+            scroll_before=page.evaluate("scrollY")
+            touch("touchStart",x,y);touch("touchMove",x,y-20);touch("touchMove",x,y-70);touch("touchEnd");page.wait_for_timeout(200)
+            assert page.evaluate("activityScrub===null && seekCalls===2")
+            assert page.evaluate("scrollY")>scroll_before
+            # 30-second zoom: move beyond a wave's right edge, clamp to visible end.
+            page.locator("#activity-zoom-in").tap()
+            wave.scroll_into_view_if_needed();rect=wave.bounding_box();start,_,span,_=map(float,wave.get_attribute("viewBox").split())
+            assert span==30
+            y=rect["y"]+rect["height"]/2
+            page.mouse.move(rect["x"]+rect["width"]*.4,y);page.mouse.down();page.mouse.move(rect["x"]+rect["width"]+12,y,steps=6)
+            page.wait_for_timeout(100)
+            assert abs(page.evaluate("+seek.value")-(start+span))<.1
+            page.mouse.up();assert abs(page.evaluate("offset")-(start+span))<.1
+            # Full song zoom: clamping at the song end is exact and remains paused.
+            for _ in range(3): page.locator("#activity-zoom-out").tap()
+            wave.scroll_into_view_if_needed();rect=wave.bounding_box();y=rect["y"]+rect["height"]/2
+            assert float(wave.get_attribute("viewBox").split()[2])==page.evaluate("duration")
+            page.mouse.move(rect["x"]+rect["width"]*.5,y);page.mouse.down();page.mouse.move(rect["x"]+rect["width"]+12,y,steps=6)
+            page.wait_for_timeout(100)
+            page.mouse.up();assert page.evaluate("offset===duration && !playing && seekCalls===4")
+            page.locator("#activity-zoom-in").tap();page.locator("#activity-zoom-in").tap()
+            page.evaluate("jumpTo=window.originalJump;true")
+
             page.locator("#posicion").evaluate("(e)=>{e.value=90;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}")
             page.wait_for_function("Math.abs(offset-90)<.01")
             page.wait_for_timeout(100)
@@ -115,6 +175,17 @@ def run():
             page.locator("#activity-zoom-in").tap();page.locator("#activity-zoom-out").tap()
             assert page.evaluate("playing&&rows.every((r,i)=>r.source===window.zoomSources[i])")
             assert abs(page.evaluate("position()")-before_zoom)<2
+            wave.scroll_into_view_if_needed();rect=wave.bounding_box();target_start=float(wave.get_attribute("viewBox").split()[0]);y=rect["y"]+rect["height"]/2
+            page.evaluate("window.seekCalls=0;window.originalJump=jumpTo;jumpTo=(v)=>{window.seekCalls++;originalJump(v)};true")
+            page.mouse.move(rect["x"]+rect["width"]*.2,y);page.mouse.down();page.mouse.move(rect["x"]+rect["width"]*.65,y,steps=8)
+            page.wait_for_timeout(200)
+            assert page.evaluate("playing&&activityScrub.dragging&&seekCalls===0&&rows.every((r,i)=>r.source===window.zoomSources[i])")
+            assert abs(page.evaluate("+seek.value")-(target_start+39))<1
+            if os.environ.get("ACTIVITY_SCREENSHOT_DIR"):
+                page.screenshot(path=str(Path(os.environ["ACTIVITY_SCREENSHOT_DIR"])/f"activity-scrubbing-{width}.png"),full_page=True)
+            page.mouse.up();page.wait_for_function("playing && seekCalls===1 && activityScrub===null")
+            assert abs(page.evaluate("position()")-(target_start+39))<2
+            page.evaluate("jumpTo=window.originalJump;window.zoomSources=rows.map(r=>r.source)")
             # Follow at the right edge without seeking or restarting.
             page.evaluate("activityWindowStart=position()-45;activityPaintedWindow=null")
             page.wait_for_timeout(200)
