@@ -64,9 +64,19 @@ def run():
             assert page.evaluate("rows.every(r=>(r.gain.gain.value>0)===audible(r))")
             assert page.evaluate("position()>= " + str(start))
             buttons.nth(1).tap(); assert active() == 1
-            buttons.nth(0).tap(); assert active() == 0
-            assert page.evaluate("playing && rows.every(r=>r.gain.gain.value===0)")
+            buttons.nth(0).tap(); assert active() == count
+            assert page.evaluate("playing && rows.every((r,i)=>r.source===window.originalSources[i])")
+            buttons.nth(0).tap(); assert active() == 1
+            buttons.nth(0).tap(); assert active() == count
+            # A normal mute in Mix keeps its existing behavior; Activity All intentionally restores all non-reference tracks.
+            page.locator("#tab-mix").tap()
+            page.locator(".pista:not([hidden]) .mute").first.tap()
+            assert page.evaluate("rows.filter(audible).length") == count-1
+            page.locator("#tab-activity").tap()
+            assert active() == count-1
             page.locator("#activity-all").tap(); assert active() == count
+            page.wait_for_function("rows.filter(audible).every(r=>r.source)")
+            page.evaluate("window.originalSources=rows.map(r=>r.source)")
             buttons.nth(0).tap(); buttons.nth(1).tap(); assert active() == 2
             page.locator("#tab-mix").tap()
             assert page.evaluate("rows.filter(audible).length") == 2
@@ -79,8 +89,39 @@ def run():
             page.locator("#posicion").evaluate("(e)=>{e.value=90;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}")
             page.wait_for_function("Math.abs(offset-90)<.01")
             page.wait_for_timeout(100)
+            wave=page.locator(".activity-wave").first
+            window_start,_,span,_=map(float,wave.get_attribute("viewBox").split())
+            assert span==60 and window_start<=90<=window_start+span
+            assert abs(float(page.locator("#activity-tracks").evaluate("(e)=>parseFloat(e.style.getPropertyValue('--progress'))")) - (90-window_start)/span*100)<.1
+            page.locator("#activity-zoom-out").tap();page.locator("#activity-zoom-out").tap()
+            assert float(wave.get_attribute("viewBox").split()[2])==page.evaluate("duration")
             assert abs(float(page.locator("#activity-tracks").evaluate("(e)=>parseFloat(e.style.getPropertyValue('--progress'))")) - 90/page.evaluate("duration")*100)<.1
+            page.locator("#activity-zoom-in").tap();page.locator("#activity-zoom-in").tap()
+            assert float(wave.get_attribute("viewBox").split()[2])==60
+            page.locator("#activity-zoom-in").tap()
+            assert float(wave.get_attribute("viewBox").split()[2])==30 and page.locator("#activity-zoom-in").is_disabled()
+            page.locator("#activity-zoom-out").tap()
+            assert float(wave.get_attribute("viewBox").split()[2])==60
+            # Click position inside zoomed graph; it must seek to absolute song time.
+            rect=wave.bounding_box();start=float(wave.get_attribute("viewBox").split()[0])
+            wave.click(position={"x":rect["width"]*.25,"y":rect["height"]/2})
+            assert abs(page.evaluate("offset")-(start+15))<1
+            page.locator("#posicion").evaluate("(e)=>{e.value=90;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}")
+            page.wait_for_function("Math.abs(offset-90)<.01")
+            page.wait_for_timeout(100)
             page.locator("#play").tap(); page.wait_for_function("playing")
+            sources_before_zoom=page.evaluate("window.zoomSources=rows.map(r=>r.source); true")
+            before_zoom=page.evaluate("position()")
+            page.locator("#activity-zoom-in").tap();page.locator("#activity-zoom-out").tap()
+            assert page.evaluate("playing&&rows.every((r,i)=>r.source===window.zoomSources[i])")
+            assert abs(page.evaluate("position()")-before_zoom)<2
+            # Follow at the right edge without seeking or restarting.
+            page.evaluate("activityWindowStart=position()-45;activityPaintedWindow=null")
+            page.wait_for_timeout(200)
+            first=page.evaluate("activityWindowStart")
+            page.wait_for_timeout(700)
+            assert page.evaluate("activityWindowStart")>first
+            assert page.evaluate("playing&&rows.every((r,i)=>r.source===window.zoomSources[i])")
             page.locator("#loop").check()
             page.wait_for_function("playing && currentLoop")
             page.locator("#posicion").evaluate("(e)=>{e.value=Number(e.max)-.2;e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))}")
@@ -93,7 +134,10 @@ def run():
             if os.environ.get("ACTIVITY_SCREENSHOT_DIR"):
                 page.evaluate("window.scrollTo(0,0); document.activeElement?.blur()")
                 page.wait_for_timeout(200)
-                page.screenshot(path=str(Path(os.environ["ACTIVITY_SCREENSHOT_DIR"])/f"activity-live-{width}.png"),full_page=True)
+                page.screenshot(path=str(Path(os.environ["ACTIVITY_SCREENSHOT_DIR"])/f"activity-zoom-{width}.png"),full_page=True)
+                page.locator("#activity-zoom-out").tap();page.locator("#activity-zoom-out").tap();page.evaluate("window.scrollTo(0,0); document.activeElement?.blur()")
+                page.wait_for_timeout(100)
+                page.screenshot(path=str(Path(os.environ["ACTIVITY_SCREENSHOT_DIR"])/f"activity-full-{width}.png"),full_page=True)
             # Song picker loads another manifest and new independent audio state.
             other="conteo" if song=="toda" else "toda"
             page.locator("#cancion").select_option(other)
